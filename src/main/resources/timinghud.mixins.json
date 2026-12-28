@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.timinghud.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MouseMixin", "KeyboardMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

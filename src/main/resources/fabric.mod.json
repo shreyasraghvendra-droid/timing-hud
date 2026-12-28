@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "timinghud",
+  "version": "${version}",
+  "name": "Timing HUD",
+  "description": "Shows local click and keystroke intervals. Display only.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.timinghud.TimingHud"] },
+  "mixins": ["timinghud.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
