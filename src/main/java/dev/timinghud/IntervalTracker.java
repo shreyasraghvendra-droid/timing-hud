@@ -4,8 +4,8 @@ import java.util.ArrayDeque;
 
 /** Press timing for one input group. Used only on the client thread. */
 public final class IntervalTracker {
-    private static final int WINDOW = 20;                 // intervals averaged
-    private static final long IDLE_NS = 2_000_000_000L;   // longer gaps are pauses
+    private static final int WINDOW = 20;
+    private static final long IDLE_NS = 2_000_000_000L;
     private static final long SECOND_NS = 1_000_000_000L;
 
     private final ArrayDeque<Long> intervals = new ArrayDeque<>();
@@ -28,9 +28,16 @@ public final class IntervalTracker {
         prune(now);
     }
 
-    /** Stops the next press from being measured against an earlier one. */
     public void interrupt() {
         hasPrevious = false;
+    }
+
+    public boolean hasPress() {
+        return hasPrevious;
+    }
+
+    public long pressTime() {
+        return previous;
     }
 
     public int perSecond(long now) {
